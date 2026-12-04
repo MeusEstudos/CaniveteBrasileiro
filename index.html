@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Canivete Brasileiro · seu catálogo de ferramentas e soluções</title>
+  <meta name="description" content="Canivete Brasileiro: um catálogo pessoal e inteligente de ferramentas, métodos e soluções. Busque por tags, favorite, registre como usou e compartilhe. Funciona offline.">
+  <meta name="theme-color" content="#2D4F3E">
+  <meta name="color-scheme" content="light">
+
+  <!-- PWA -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Canivete">
+  <meta name="application-name" content="Canivete Brasileiro">
+
+  <!-- Ícones -->
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+  <!-- Open Graph / redes sociais -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Canivete Brasileiro">
+  <meta property="og:title" content="Canivete Brasileiro">
+  <meta property="og:description" content="O jeitinho brasileiro de resolver problemas: um catálogo pessoal de ferramentas, métodos e soluções que funciona até offline.">
+  <meta property="og:url" content="https://meusestudos.github.io/canivete-brasileiro/">
+  <meta property="og:image" content="https://meusestudos.github.io/canivete-brasileiro/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Logotipo do Canivete Brasileiro sobre fundo de papel cru, com a frase: o jeitinho brasileiro de resolver problemas">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Canivete Brasileiro">
+  <meta name="twitter:description" content="O jeitinho brasileiro de resolver problemas: um catálogo pessoal de ferramentas e soluções.">
+  <meta name="twitter:image" content="https://meusestudos.github.io/canivete-brasileiro/og-image.png">
+
+  <link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#view">Pular para o conteúdo</a>
+
+  <header class="topbar">
+    <a class="brand" href="#/" aria-label="Canivete Brasileiro, início">
+      <img src="icons/logo.svg" alt="" width="40" height="40">
+      <span class="brand-text">
+        <span class="brand-name">Canivete <em>Brasileiro</em></span>
+        <span class="brand-tag">o jeitinho de resolver problemas</span>
+      </span>
+    </a>
+
+    <span class="net-badge" id="netBadge" role="status" aria-live="polite" hidden>
+      <span class="dot" aria-hidden="true"></span><span class="net-text">Modo offline</span>
+    </span>
+
+    <nav class="mainnav" aria-label="Navegação principal">
+      <a href="#/" data-nav="catalogo">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h4A1.5 1.5 0 0 1 11 5.5v4A1.5 1.5 0 0 1 9.5 11h-4A1.5 1.5 0 0 1 4 9.5zm9 0A1.5 1.5 0 0 1 14.5 4h4A1.5 1.5 0 0 1 20 5.5v4a1.5 1.5 0 0 1-1.5 1.5h-4A1.5 1.5 0 0 1 13 9.5zm-9 9A1.5 1.5 0 0 1 5.5 13h4a1.5 1.5 0 0 1 1.5 1.5v4A1.5 1.5 0 0 1 9.5 20h-4A1.5 1.5 0 0 1 4 18.5zm9 0a1.5 1.5 0 0 1 1.5-1.5h4a1.5 1.5 0 0 1 1.5 1.5v4a1.5 1.5 0 0 1-1.5 1.5h-4a1.5 1.5 0 0 1-1.5-1.5z"/></svg>
+        <span>Catálogo</span>
+      </a>
+      <a href="#/favoritas" data-nav="favoritas">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 3.6 2.5 5.1 5.6.8-4 3.9.9 5.6-5-2.6-5 2.6.9-5.6-4-3.9 5.6-.8z"/></svg>
+        <span>Favoritas</span>
+      </a>
+      <a href="#/nova" data-nav="nova" class="nav-add">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+        <span>Nova</span>
+      </a>
+      <a href="#/diario" data-nav="diario">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3.5h10.5A1.5 1.5 0 0 1 18 5v15.5H7a2 2 0 0 1-2-2v-13A2 2 0 0 1 6 3.5zM5 18.5a2 2 0 0 1 2-2h11M9 8h5M9 11.5h5"/></svg>
+        <span>Diário</span>
+      </a>
+      <a href="#/ajustes" data-nav="ajustes">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
+        <span>Ajustes</span>
+      </a>
+    </nav>
+
+  </header>
+
+  <main id="view" class="view" tabindex="-1" aria-live="polite"></main>
+
+  <div class="toast-area" id="toasts" aria-live="polite" aria-atomic="false"></div>
+
+  <dialog id="confirmDialog" class="dialog">
+    <form method="dialog">
+      <h2 id="confirmTitle">Tem certeza?</h2>
+      <p id="confirmText"></p>
+      <div class="dialog-actions">
+        <button value="cancel" class="btn btn-ghost">Cancelar</button>
+        <button value="ok" class="btn btn-danger" id="confirmOk">Excluir</button>
+      </div>
+    </form>
+  </dialog>
+
+  <noscript>
+    <p class="noscript">O Canivete Brasileiro precisa do JavaScript ativado para funcionar.</p>
+  </noscript>
+
+  <script src="js/seed.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

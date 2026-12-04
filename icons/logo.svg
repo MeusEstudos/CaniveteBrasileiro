@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="t">
+  <title id="t">Canivete Brasileiro</title>
+  <defs>
+    <clipPath id="sq"><rect width="512" height="512" rx="116"/></clipPath>
+  </defs>
+  <g clip-path="url(#sq)">
+    <rect width="512" height="512" fill="#2D4F3E"/>
+    <path d="M0 470 C120 440 200 500 320 470 S470 440 512 455 V512 H0Z" fill="#264F3D" opacity=".55"/>
+    <polygon points="256,70 446,256 256,442 66,256" fill="#D99B26"/>
+    <polygon points="256,70 446,256 256,442 66,256" fill="none" stroke="#F7F5F0" stroke-opacity=".28" stroke-width="5" stroke-dasharray="2 12" stroke-linecap="round" transform="translate(256 256) scale(.9) translate(-256 -256)"/>
+    <circle cx="256" cy="256" r="122" fill="#264653"/>
+    <g fill="#F7F5F0" opacity=".9">
+      <circle cx="214" cy="322" r="5"/><circle cx="246" cy="338" r="4"/><circle cx="296" cy="318" r="5.5"/>
+      <circle cx="318" cy="290" r="3.5"/><circle cx="200" cy="296" r="3.5"/><circle cx="268" cy="350" r="3"/>
+    </g>
+    <g transform="rotate(-27 256 256)">
+      <!-- ferramenta secundária (chave de fenda) -->
+      <g transform="rotate(38 150 256)">
+        <path d="M150 247 H80 Q70 247 64 256 Q70 265 80 265 H150 Z" fill="#EAE5D9"/>
+        <path d="M70 256 H96" stroke="#2D4F3E" stroke-opacity=".5" stroke-width="4" stroke-linecap="round"/>
+      </g>
+      <!-- lâmina -->
+      <path d="M262 232 H394 Q418 232 434 248 L440 254 Q376 286 262 282 Z" fill="#F7F5F0"/>
+      <path d="M284 245 H394" stroke="#D99B26" stroke-width="5" stroke-linecap="round"/>
+      <!-- cabo -->
+      <rect x="108" y="228" width="184" height="56" rx="28" fill="#F7F5F0"/>
+      <rect x="119" y="239" width="162" height="34" rx="17" fill="none" stroke="#2D4F3E" stroke-opacity=".35" stroke-width="3"/>
+      <circle cx="152" cy="256" r="7.5" fill="#2D4F3E"/>
+      <circle cx="266" cy="256" r="9" fill="#D99B26"/>
+      <circle cx="266" cy="256" r="3.5" fill="#2D4F3E"/>
+    </g>
+  </g>
+</svg>

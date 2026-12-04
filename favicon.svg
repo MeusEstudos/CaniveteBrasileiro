@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="t">
+  <title id="t">Canivete Brasileiro</title>
+  <defs>
+    <clipPath id="sq"><rect width="512" height="512" rx="116"/></clipPath>
+  </defs>
+  <g clip-path="url(#sq)">
+    <rect width="512" height="512" fill="#2D4F3E"/>
+    <polygon points="256,70 446,256 256,442 66,256" fill="#D99B26"/>
+    <circle cx="256" cy="256" r="122" fill="#264653"/>
+    <g transform="rotate(-27 256 256)">
+      <!-- ferramenta secundária (chave de fenda) -->
+      <g transform="rotate(38 150 256)">
+        <path d="M150 247 H80 Q70 247 64 256 Q70 265 80 265 H150 Z" fill="#EAE5D9"/>
+      </g>
+      <!-- lâmina -->
+      <path d="M262 232 H394 Q418 232 434 248 L440 254 Q376 286 262 282 Z" fill="#F7F5F0"/>
+      <path d="M284 245 H394" stroke="#D99B26" stroke-width="5" stroke-linecap="round"/>
+      <!-- cabo -->
+      <rect x="108" y="228" width="184" height="56" rx="28" fill="#F7F5F0"/>
+      <circle cx="152" cy="256" r="7.5" fill="#2D4F3E"/>
+      <circle cx="266" cy="256" r="9" fill="#D99B26"/>
+      <circle cx="266" cy="256" r="3.5" fill="#2D4F3E"/>
+    </g>
+  </g>
+</svg>
