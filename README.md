@@ -17,6 +17,22 @@ PWA instalável, **mobile-first** e **100% offline**, feito em HTML, CSS e JavaS
 - **Offline**: Service Worker com cache do app e dados em IndexedDB (com reserva automática em LocalStorage). Selo discreto de “Modo offline” e confirmações de salvamento local.
 - **Backup**: exportar e importar tudo em JSON; restaurar o catálogo inicial.
 
+## Onde os dados ficam salvos
+
+Tudo o que você cadastra (ferramentas, edições, favoritas e registros do diário) fica salvo **somente no navegador do aparelho que você está usando**. Não existe servidor nem conta: nada é enviado para a internet.
+
+- **Onde exatamente:** no banco **IndexedDB** do navegador, chamado `canivete-brasileiro`, com três tabelas: `tools` (ferramentas e favoritas), `uses` (diário de soluções) e `meta` (controle interno, como a versão do catálogo inicial).
+- **Reserva:** se o navegador não oferecer IndexedDB (por exemplo, em algumas janelas anônimas), o app usa o **LocalStorage**, nas chaves `canivete-brasileiro:tools`, `canivete-brasileiro:uses` e `canivete-brasileiro:meta`.
+- **O catálogo inicial** vem do arquivo `js/seed.js` e é copiado para o IndexedDB na primeira vez que o app abre. Depois disso, o que vale é a cópia salva no aparelho.
+- **Cache do Service Worker:** guarda apenas os arquivos do app (HTML, CSS, JS, fontes e ícones) para funcionar offline. Ele não guarda seus cadastros.
+
+**Cuidados importantes**
+
+- Os dados **não sincronizam** entre aparelhos ou navegadores: o celular e o computador têm catálogos separados.
+- **Limpar os dados de navegação/do site**, desinstalar o app em alguns sistemas ou usar janela anônima **apaga os cadastros**.
+- Para guardar uma cópia ou levar os dados para outro aparelho, use **Ajustes → Exportar backup** (gera um arquivo `.json`) e depois **Importar backup** no outro aparelho.
+- Para ver os dados no computador: abra as ferramentas do desenvolvedor (F12) → aba *Application* (Chrome/Edge) ou *Armazenamento* (Firefox) → *IndexedDB* → `canivete-brasileiro`.
+
 ## Estrutura
 
 ```
@@ -25,7 +41,7 @@ manifest.json         manifesto PWA
 sw.js                 service worker (cache offline)
 css/styles.css        estilos (paleta Brasil terrosa, textura de papel)
 js/seed.js            catálogo inicial
-js/db.js              armazenamento (IndexedDB / LocalStorage)
+js/db.js              armazenamento local (IndexedDB, com reserva em LocalStorage)
 js/app.js             interface e lógica
 fonts/                Fraunces e Nunito (SIL Open Font License)
 icons/                logotipo SVG e ícones PWA (192, 512 e maskable)

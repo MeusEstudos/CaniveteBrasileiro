@@ -1,5 +1,5 @@
 /* Service Worker do Canivete Brasileiro: app shell em cache para uso 100% offline. */
-const VERSION = 'v1.0.0';
+const VERSION = 'v1.0.1';
 const CACHE = 'canivete-' + VERSION;
 
 const SHELL = [

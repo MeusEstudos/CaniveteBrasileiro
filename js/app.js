@@ -4,7 +4,7 @@
 
   const DB = window.CaniveteDB;
   const SEED = window.CaniveteSeed;
-  const APP_VERSION = '1.0.0';
+  const APP_VERSION = '1.0.1';
   const APP_URL = new URL('./', location.href).href;
 
   const $view = document.getElementById('view');
@@ -636,7 +636,7 @@
     $view.innerHTML = `
       <section class="hero">
         <h1 class="page-title">Ajustes e <em>backup</em></h1>
-        <p class="page-sub">Seus dados ficam só neste aparelho. Faça backup de vez em quando.</p>
+        <p class="page-sub">Seus dados ficam salvos só neste aparelho, no navegador. Faça backup de vez em quando.</p>
       </section>
 
       <div class="settings">
@@ -647,6 +647,12 @@
               <button type="button" class="btn btn-primary" data-action="install">Instalar Canivete Brasileiro</button>`
             : isIOS ? '<p>No iPhone/iPad: toque em <strong>Compartilhar</strong> no Safari e depois em <strong>Adicionar à Tela de Início</strong>.</p>'
             : '<p>Use o menu do navegador e escolha <strong>Instalar app</strong> ou <strong>Adicionar à tela inicial</strong>.</p>'}
+        </section>
+
+        <section class="panel">
+          <h2>Onde seus dados ficam salvos</h2>
+          <p>Tudo o que você cadastra (ferramentas, favoritas e diário) fica salvo <strong>só neste navegador, neste aparelho</strong>, no ${state.storageKind === 'indexeddb' ? '<strong>IndexedDB</strong> (banco local do navegador)' : '<strong>LocalStorage</strong> do navegador'}. Nada é enviado para a internet.</p>
+          <p class="muted">Os dados não sincronizam entre aparelhos. Limpar os dados do site no navegador apaga tudo, então exporte um backup de vez em quando.</p>
         </section>
 
         <section class="panel">
