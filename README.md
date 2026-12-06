@@ -6,7 +6,7 @@
 
 O nome reflete a criatividade, a versatilidade e o famoso "jeitinho" brasileiro de encontrar soluções práticas e engenhosas para problemas do dia a dia. O app é um PWA instalável, **mobile-first** e **100% offline**, feito em HTML, CSS e JavaScript puros: não tem etapa de build, não tem framework e não tem dependências para rodar.
 
-- **Endereço previsto:** https://meusestudos.github.io/canivetebrasileiro/ (após ativar o GitHub Pages, veja [Publicação](#publicação-no-github-pages))
+- **Endereço previsto:** https://meusestudos.github.io/CaniveteBrasileiro/ (após ativar o GitHub Pages, veja [Publicação](#publicação-no-github-pages))
 - **Versão atual:** 1.0.2
 
 ## Sumário
