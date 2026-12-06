@@ -1,11 +1,24 @@
-/* Canivete Brasileiro — aplicação principal (sem dependências). */
+/* Canivete Brasileiro: aplicação principal (JavaScript puro, sem dependências).
+ *
+ * Organização deste arquivo:
+ *  - Estado .............. filtros e dados carregados na memória
+ *  - Utilidades .......... formatação, ícones SVG e cores por categoria
+ *  - Avisos e confirmação  mensagens rápidas (toasts) e diálogo de exclusão
+ *  - Dados ............... leitura do armazenamento local (js/db.js)
+ *  - Busca inteligente ... filtro por tags, categoria, favoritas e texto
+ *  - Telas ............... catálogo, favoritas, detalhe, formulário, diário, ajustes
+ *  - Compartilhamento .... Web Share API e janela com copiar texto/WhatsApp/e-mail
+ *  - Ações globais ....... cliques tratados por delegação no documento
+ *  - Roteamento .......... rotas por hash (#/, #/favoritas, #/ferramenta/:id…)
+ *  - Offline e PWA ....... selo offline, instalação e atualização do Service Worker
+ */
 (function () {
   'use strict';
 
   const DB = window.CaniveteDB;
   const SEED = window.CaniveteSeed;
-  const APP_VERSION = '1.0.1';
-  const APP_URL = new URL('./', location.href).href;
+  const APP_VERSION = '1.0.2';
+  const APP_URL = new URL('./', location.href).href; // endereço do app, usado no convite ao compartilhar
 
   const $view = document.getElementById('view');
   const $toasts = document.getElementById('toasts');
@@ -15,7 +28,7 @@
     tools: [],
     uses: [],
     query: '',
-    tags: [],          // tags selecionadas (normalizadas mantendo o rótulo original)
+    tags: [],          // tags selecionadas no filtro (rótulo original; a comparação ignora acentos e maiúsculas)
     category: '',
     sort: 'relevancia',
     showAllTags: false,
@@ -78,7 +91,7 @@
   };
   const shortCat = (cat) => (cat && SEED.SHORT[cat]) || cat || 'Sem categoria';
 
-  /* ================= Toasts e confirmação ================= */
+  /* ================= Avisos (toasts) e confirmação ================= */
   function toast(msg, opts = {}) {
     const el = document.createElement('div');
     el.className = 'toast' + (opts.type ? ' toast-' + opts.type : '');
@@ -126,9 +139,10 @@
 
   const usesCount = (toolId) => state.uses.reduce((n, u) => n + (u.toolId === toolId ? 1 : 0), 0);
 
-  function tagStats() {
+  /* Conta as tags de um conjunto de ferramentas (por padrão, todas as cadastradas). */
+  function tagStats(tools = state.tools) {
     const map = new Map();
-    for (const t of state.tools) {
+    for (const t of tools) {
       for (const tag of t.tags || []) {
         const k = norm(tag);
         if (!k) continue;
@@ -146,9 +160,19 @@
     return [...set];
   }
 
-  /* ================= Busca inteligente ================= */
-  function search({ favoritesOnly }) {
-    const tokens = norm(state.query).split(/\s+/).filter(Boolean);
+  /* Remove das tags selecionadas as que não existem mais em nenhuma ferramenta
+     (ex.: depois de editar ou excluir uma ferramenta). */
+  function pruneSelectedTags() {
+    const existing = new Set(tagStats().map((s) => s.key));
+    state.tags = state.tags.filter((t) => existing.has(norm(t)));
+    if (state.category && !state.tools.some((t) => t.category === state.category)) state.category = '';
+  }
+
+  /* ================= Busca inteligente =================
+     Filtros combinados (E): escopo (favoritas), categoria, TODAS as tags
+     selecionadas e todas as palavras digitadas. A pontuação só ordena. */
+  function search({ favoritesOnly, ignoreQuery }) {
+    const tokens = ignoreQuery ? [] : norm(state.query).split(/\s+/).filter(Boolean);
     const selTags = state.tags.map(norm);
     const usesByTool = new Map();
     for (const u of state.uses) {
@@ -162,12 +186,10 @@
 
       const tTags = (t.tags || []).map(norm);
       let score = 0;
-      let tagHits = 0;
 
       if (selTags.length) {
-        tagHits = selTags.filter((s) => tTags.includes(s)).length;
-        if (!tagHits) continue;
-        score += tagHits * 10 + (tagHits === selTags.length ? 20 : 0);
+        if (!selTags.every((s) => tTags.includes(s))) continue;
+        score += selTags.length * 10;
       }
 
       if (tokens.length) {
@@ -189,7 +211,7 @@
         if (!all) continue;
       }
 
-      results.push({ tool: t, score, tagHits });
+      results.push({ tool: t, score });
     }
 
     const byName = (a, b) => a.tool.name.localeCompare(b.tool.name, 'pt-BR');
@@ -203,8 +225,8 @@
     return results;
   }
 
-  /* ================= Componentes ================= */
-  function toolCard({ tool, tagHits }, i) {
+  /* ================= Componentes (cartões e botão de favorito) ================= */
+  function toolCard({ tool }, i) {
     const n = usesCount(tool.id);
     const sel = state.tags.map(norm);
     return `
@@ -222,7 +244,6 @@
           </ul>
           ${n ? `<span class="uses-badge" title="${plural(n, 'uso registrado', 'usos registrados')}">${ICON.pen}${n}</span>` : ''}
         </div>
-        ${state.tags.length > 1 && tagHits ? `<span class="match">combina ${tagHits} de ${state.tags.length} tags</span>` : ''}
       </article>`;
   }
 
@@ -232,13 +253,9 @@
       title="${tool.favorite ? 'Remover dos favoritos' : 'Marcar como favorita'}">${ICON.star}</button>`;
   }
 
-  /* ================= Views ================= */
+  /* ================= Telas ================= */
   function viewCatalog(favoritesOnly) {
-    const stats = tagStats();
-    const selKeys = state.tags.map(norm);
-    const cloud = stats.filter((s) => !selKeys.includes(s.key));
-    const limit = matchMedia('(min-width: 640px)').matches ? 14 : 8;
-    const shownCloud = state.showAllTags ? cloud : cloud.slice(0, limit);
+    pruneSelectedTags();
     const favCount = state.tools.filter((t) => t.favorite).length;
 
     const title = favoritesOnly
@@ -257,16 +274,7 @@
           <ul id="suggest" class="suggest" role="listbox" hidden></ul>
         </div>
 
-        ${state.tags.length ? `
-          <div class="selected-tags" aria-label="Tags selecionadas">
-            ${state.tags.map((t) => `<button type="button" class="chip chip-on" data-untag="${esc(t)}" aria-label="Remover tag ${esc(t)}">#${esc(t)} ${ICON.x}</button>`).join('')}
-            <button type="button" class="link-btn" data-action="clear-tags">limpar</button>
-          </div>` : ''}
-
-        <div class="tag-cloud" aria-label="Tags populares">
-          ${shownCloud.map((s) => `<button type="button" class="chip" data-tag="${esc(s.label)}">#${esc(s.label)}<small>${s.count}</small></button>`).join('')}
-          ${cloud.length > limit ? `<button type="button" class="link-btn" data-action="toggle-tags">${state.showAllTags ? 'menos tags' : `+${cloud.length - limit} tags`}</button>` : ''}
-        </div>
+        <div id="tagArea"></div>
       </section>
 
       <div id="catalogBody"></div>
@@ -278,8 +286,11 @@
   }
 
 
+  /* Redesenha tags, filtros e resultados (sem tocar no campo de busca,
+     para não perder o foco enquanto a pessoa digita). */
   function renderCatalogBody(favoritesOnly) {
     const results = search({ favoritesOnly });
+    renderTagArea(results);
     const cats = categories();
     const favCount = state.tools.filter((t) => t.favorite).length;
     const empty = favoritesOnly && !favCount
@@ -322,6 +333,26 @@
     document.getElementById('sort').addEventListener('change', (e) => { state.sort = e.target.value; renderCatalogBody(favoritesOnly); });
   }
 
+  /* Nuvem de tags: mostra apenas tags que existem nas ferramentas exibidas
+     no momento. Assim, qualquer tag clicada sempre filtra e nunca zera a lista. */
+  function renderTagArea(results) {
+    const selKeys = state.tags.map(norm);
+    const cloud = tagStats(results.map((r) => r.tool)).filter((s) => !selKeys.includes(s.key));
+    const limit = matchMedia('(min-width: 640px)').matches ? 14 : 8;
+    const shownCloud = state.showAllTags ? cloud : cloud.slice(0, limit);
+    document.getElementById('tagArea').innerHTML = `
+        ${state.tags.length ? `
+          <div class="selected-tags" aria-label="Tags selecionadas">
+            ${state.tags.map((t) => `<button type="button" class="chip chip-on" data-untag="${esc(t)}" aria-label="Remover tag ${esc(t)}">#${esc(t)} ${ICON.x}</button>`).join('')}
+            <button type="button" class="link-btn" data-action="clear-tags">limpar</button>
+          </div>` : ''}
+
+        ${cloud.length ? `<div class="tag-cloud" aria-label="${state.tags.length ? 'Refinar com mais tags' : 'Tags populares'}">
+          ${shownCloud.map((s) => `<button type="button" class="chip" data-tag="${esc(s.label)}">#${esc(s.label)}<small>${s.count}</small></button>`).join('')}
+          ${cloud.length > limit ? `<button type="button" class="link-btn" data-action="toggle-tags">${state.showAllTags ? 'menos tags' : `+${cloud.length - limit} tags`}</button>` : ''}
+        </div>` : ''}`;
+  }
+
   function bindSearch() {
     const input = document.getElementById('q');
     const list = document.getElementById('suggest');
@@ -333,7 +364,8 @@
       const q = norm(input.value);
       if (!q) { close(); return; }
       const sel = state.tags.map(norm);
-      items = tagStats().filter((s) => !sel.includes(s.key) && s.key.includes(q)).slice(0, 6);
+      const scope = search({ favoritesOnly: currentRoute().name === 'favoritas', ignoreQuery: true }).map((r) => r.tool);
+      items = tagStats(scope).filter((s) => !sel.includes(s.key) && s.key.includes(q)).slice(0, 6);
       if (!items.length) { close(); return; }
       list.innerHTML = items.map((s, i) => `<li role="option" id="sg-${i}" data-tag="${esc(s.label)}" class="${i === active ? 'is-active' : ''}" aria-selected="${i === active}">#${esc(s.label)} <small>${plural(s.count, 'ferramenta', 'ferramentas')}</small></li>`).join('');
       list.hidden = false;
@@ -368,10 +400,15 @@
   }
 
   function addTag(label, fromSuggest) {
+    const r = currentRoute();
+    if (r.name !== 'catalogo' && r.name !== 'favoritas') {
+      // Tag clicada fora do catálogo (ex.: página da ferramenta): começa uma busca nova só com ela.
+      state.tags = [label]; state.query = ''; state.category = '';
+      location.hash = '#/';
+      return;
+    }
     if (!state.tags.map(norm).includes(norm(label))) state.tags.push(label);
     if (fromSuggest) state.query = '';
-    const r = currentRoute();
-    if (r.name !== 'catalogo' && r.name !== 'favoritas') { location.hash = '#/'; return; }
     render();
     if (fromSuggest) { const q = document.getElementById('q'); q && q.focus(); }
   }
@@ -624,7 +661,7 @@
           render();
           const again = document.getElementById('dq');
           again.focus();
-          try { again.setSelectionRange(pos, pos); } catch (e) { /* noop */ }
+          try { again.setSelectionRange(pos, pos); } catch (e) { /* sem ação: navegador não permite posicionar o cursor */ }
         }, 150);
       });
     }
@@ -781,7 +818,7 @@
         toast(ok ? 'Texto copiado! É só colar onde quiser ✓' : 'Não deu para copiar. Selecione o texto e copie manualmente.', { type: ok ? 'ok' : 'warn' });
         if (ok) dlg.close();
       } else if (b.dataset.s === 'native') {
-        try { await navigator.share({ title: tool.name, text }); dlg.close(); } catch (err) { /* cancelado */ }
+        try { await navigator.share({ title: tool.name, text }); dlg.close(); } catch (err) { /* compartilhamento cancelado pela pessoa */ }
       }
     });
     if (typeof dlg.showModal === 'function') dlg.showModal();

@@ -1,6 +1,13 @@
 /* Camada de armazenamento local do Canivete Brasileiro.
  * Usa IndexedDB; se não estiver disponível (ex.: navegação privada em alguns
  * navegadores), cai automaticamente para LocalStorage com a mesma interface.
+ *
+ * Banco IndexedDB "canivete-brasileiro", com três tabelas (object stores):
+ *  - tools: ferramentas { id, name, description, link, category, tags[], favorite, createdAt, updatedAt }
+ *  - uses:  diário de soluções { id, toolId, problem, how, date, createdAt }
+ *  - meta:  controle interno { key, value } (ex.: seedVersion = versão do catálogo inicial já carregada)
+ * Na reserva em LocalStorage, as chaves são "canivete-brasileiro:tools", ":uses" e ":meta".
+ * Os dados ficam somente neste navegador/aparelho; nada é enviado para a internet.
  */
 (function (global) {
   'use strict';
@@ -10,6 +17,7 @@
   const STORES = ['tools', 'uses', 'meta'];
 
   /* ---------- IndexedDB ---------- */
+  // Abre (ou cria, na primeira vez) o banco e as tabelas.
   function openIDB() {
     return new Promise((resolve, reject) => {
       if (!('indexedDB' in global)) return reject(new Error('IndexedDB indisponível'));
@@ -87,6 +95,7 @@
     ? crypto.randomUUID()
     : Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
 
+  // Interface única usada pelo app, independente do armazenamento escolhido.
   const DB = {
     uid,
     async kind() { return (await adapter()).kind; },
@@ -129,6 +138,7 @@
     async setMeta(key, value) { return (await adapter()).put('meta', { key, value }); },
 
     // Carga inicial / backup
+    // Copia o catálogo inicial (js/seed.js) só na primeira abertura do app.
     async seedIfNeeded(seed) {
       const a = await adapter();
       const seeded = await DB.getMeta('seedVersion');
@@ -139,6 +149,7 @@
       await DB.setMeta('seedVersion', seed.VERSION);
       return true;
     },
+    // Recoloca ferramentas iniciais que foram excluídas, sem mexer nas existentes.
     async restoreSeed(seed) {
       const a = await adapter();
       const existing = await a.all('tools');

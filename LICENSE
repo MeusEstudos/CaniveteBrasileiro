@@ -1,21 +1,27 @@
-MIT License
+Canivete Brasileiro
+Copyright © 2026 Marina Micas Jardim (https://www.linkedin.com/in/marinamicas/)
+Todos os direitos reservados.
 
-Copyright (c) 2026 MeusEstudos
+Este software, incluindo o código-fonte, o design, os textos, o logotipo, os
+ícones e as demais imagens deste repositório, é de propriedade exclusiva de
+Marina Micas Jardim e está protegido pela Lei de Direitos Autorais (Lei nº
+9.610/1998) e pela Lei de Software (Lei nº 9.609/1998).
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+Nenhuma parte deste software pode ser copiada, reproduzida, modificada,
+distribuída, publicada, sublicenciada, vendida ou usada para criar obras
+derivadas, no todo ou em parte, por qualquer meio, sem autorização prévia e por
+escrito da titular dos direitos.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+A disponibilização deste repositório para consulta não concede nenhuma licença
+ou direito de uso além da simples visualização.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+Exceções (componentes de terceiros, com licenças próprias):
+- As fontes Fraunces e Nunito, na pasta fonts/, são distribuídas sob a SIL Open
+  Font License 1.1, conforme os arquivos fonts/OFL-Fraunces.txt e
+  fonts/OFL-Nunito.txt.
+
+O SOFTWARE É FORNECIDO "NO ESTADO EM QUE SE ENCONTRA", SEM GARANTIAS DE
+QUALQUER TIPO.
+
+Para solicitar autorização de uso, entre em contato pelo LinkedIn:
+https://www.linkedin.com/in/marinamicas/

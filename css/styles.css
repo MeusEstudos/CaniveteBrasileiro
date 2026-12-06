@@ -1,6 +1,9 @@
 /* =========================================================
    Canivete Brasileiro — estilos (mobile-first)
    Paleta "Brasil reimaginado": verde-musgo, ocre, anil e areia
+   Manutenção: cores, fontes, raios e sombras ficam nas variáveis
+   de :root. Os estilos base valem para celular; os ajustes para
+   tablet (≥640px) e computador (≥900px) ficam no final do arquivo.
    ========================================================= */
 
 @font-face {
@@ -56,7 +59,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-[hidden] { display: none !important; }
+[hidden] { display: none !important; } /* garante que o atributo hidden sempre esconda */
 
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: 90px; }
 
@@ -160,7 +163,7 @@ button { cursor: pointer; }
 .mainnav .nav-add { color: var(--areia); }
 .mainnav .nav-add:active svg { transform: scale(.92); }
 
-/* ---------------- Layout ---------------- */
+/* ---------------- Estrutura da página ---------------- */
 .view { max-width: 1180px; margin: 0 auto; padding: 18px 16px 24px; outline: none; animation: fadeIn .35s var(--ease); }
 @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } }
 
@@ -269,7 +272,7 @@ button { cursor: pointer; }
 .cat-terra { --cat: var(--terra); --cat-txt: var(--terra); }
 .cat-petroleo { --cat: var(--anil); --cat-txt: var(--anil); }
 
-/* ---------------- Cards ---------------- */
+/* ---------------- Cartões das ferramentas ---------------- */
 .grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
 .card {
   position: relative; display: flex; flex-direction: column; gap: 6px;
@@ -299,7 +302,6 @@ button { cursor: pointer; }
 .card-foot { display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; margin-top: 6px; }
 .uses-badge { display: inline-flex; align-items: center; gap: 4px; font-size: .78rem; font-weight: 800; color: var(--anil-2); background: rgba(43,91,108,.1); padding: 3px 8px; border-radius: 999px; flex: none; }
 .uses-badge svg { width: 14px; height: 14px; }
-.match { font-size: .72rem; font-weight: 800; color: var(--ocre-texto); }
 
 /* Favorito */
 .fav {
@@ -414,7 +416,7 @@ button { cursor: pointer; }
 .tag-input input { flex: 1; min-width: 140px; border: 0; padding: 6px; outline: none; background: transparent; font-size: 1rem; }
 .form-actions { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; }
 
-/* ---------------- Vazio ---------------- */
+/* ---------------- Estados vazios ---------------- */
 .empty { text-align: center; padding: 36px 18px; max-width: 460px; margin: 0 auto; }
 .empty h2 { font-family: var(--serif); font-weight: 600; color: var(--verde); margin: 8px 0 6px; }
 .empty p { color: var(--muted); margin: 0 0 18px; }
@@ -433,7 +435,17 @@ button { cursor: pointer; }
 .stats dt { font-size: .72rem; color: var(--muted); font-weight: 700; }
 .stats dd { margin: 0; font-family: var(--serif); font-size: 1.6rem; font-weight: 600; color: var(--verde); }
 
-/* ---------------- Toasts ---------------- */
+/* ---------------- Rodapé ---------------- */
+.site-footer {
+  max-width: 1180px; margin: 8px auto 0; padding: 18px 16px 6px;
+  text-align: center; font-size: .82rem; color: var(--muted);
+  border-top: 1px dashed var(--linha);
+}
+.site-footer p { margin: 0; }
+.site-footer a { color: var(--verde-2); font-weight: 800; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--ocre-2); }
+.site-footer a:hover { color: var(--verde); }
+
+/* ---------------- Avisos (toasts) ---------------- */
 .toast-area {
   position: fixed; left: 50%; transform: translateX(-50%); z-index: 60;
   bottom: calc(var(--nav-h) + var(--safe-b) + 14px);
@@ -523,6 +535,7 @@ button { cursor: pointer; }
   .grid { grid-template-columns: repeat(4, 1fr); }
 }
 
+/* Respeita quem prefere menos animação no sistema */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }

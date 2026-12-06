@@ -1,7 +1,16 @@
-/* Service Worker do Canivete Brasileiro: app shell em cache para uso 100% offline. */
-const VERSION = 'v1.0.1';
+/* Service Worker do Canivete Brasileiro.
+ * Guarda em cache os arquivos do app (HTML, CSS, JS, fontes e ícones) para que ele
+ * abra e funcione 100% offline. Os dados cadastrados NÃO ficam aqui: ficam no
+ * IndexedDB (veja js/db.js).
+ *
+ * Manutenção: ao alterar qualquer arquivo do app, aumente VERSION abaixo. Assim o
+ * navegador baixa a versão nova e o app mostra o aviso "Nova versão disponível".
+ * Ao criar um arquivo novo que precise funcionar offline, inclua-o em SHELL.
+ */
+const VERSION = 'v1.0.2';
 const CACHE = 'canivete-' + VERSION;
 
+// Arquivos baixados e guardados na instalação do Service Worker.
 const SHELL = [
   './',
   './index.html',
@@ -23,10 +32,12 @@ const SHELL = [
   './icons/icon-maskable-512.png'
 ];
 
+// Instalação: baixa e guarda todos os arquivos do app.
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)));
 });
 
+// Ativação: apaga caches de versões antigas e assume o controle das abas abertas.
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys()
@@ -35,13 +46,14 @@ self.addEventListener('activate', (event) => {
   );
 });
 
+// Mensagem enviada pelo app quando a pessoa toca em "Atualizar".
 self.addEventListener('message', (event) => {
   if (event.data === 'SKIP_WAITING') self.skipWaiting();
 });
 
 self.addEventListener('fetch', (event) => {
   const req = event.request;
-  if (req.method !== 'GET') return;
+  if (req.method !== 'GET') return; // só requisições de leitura passam pelo cache
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return; // links externos seguem direto para a rede
 
@@ -59,7 +71,8 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Demais arquivos: cache primeiro, atualizando em segundo plano (stale-while-revalidate).
+  // Demais arquivos: responde pelo cache e atualiza a cópia em segundo plano
+  // (estratégia conhecida como "stale-while-revalidate").
   event.respondWith(
     caches.match(req, { ignoreSearch: true }).then((cached) => {
       const network = fetch(req)
