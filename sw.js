@@ -7,7 +7,7 @@
  * navegador baixa a versão nova e o app mostra o aviso "Nova versão disponível".
  * Ao criar um arquivo novo que precise funcionar offline, inclua-o em SHELL.
  */
-const VERSION = 'v1.0.2';
+const VERSION = 'v1.0.3';
 const CACHE = 'canivete-' + VERSION;
 
 // Arquivos baixados e guardados na instalação do Service Worker.
@@ -26,6 +26,7 @@ const SHELL = [
   './favicon.ico',
   './apple-touch-icon.png',
   './icons/logo.svg',
+  './icons/badge-cc-by-nc-sa.svg',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/icon-maskable-192.png',

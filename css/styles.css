@@ -442,6 +442,9 @@ button { cursor: pointer; }
   border-top: 1px dashed var(--linha);
 }
 .site-footer p { margin: 0; }
+.site-footer .footer-license { margin-top: 10px; }
+.site-footer .footer-license a { display: inline-block; text-decoration: none; line-height: 0; border-radius: 3px; }
+.site-footer .footer-license img { display: inline-block; }
 .site-footer a { color: var(--verde-2); font-weight: 800; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--ocre-2); }
 .site-footer a:hover { color: var(--verde); }
 

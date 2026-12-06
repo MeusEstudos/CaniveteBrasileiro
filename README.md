@@ -2,12 +2,15 @@
 
 # 🧰 Canivete Brasileiro
 
+[![License: CC BY-NC-SA 4.0](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
+
 > O jeitinho brasileiro de resolver problemas: um catálogo pessoal e inteligente de ferramentas, métodos e soluções.
 
 O nome reflete a criatividade, a versatilidade e o famoso "jeitinho" brasileiro de encontrar soluções práticas e engenhosas para problemas do dia a dia. O app é um PWA instalável, **mobile-first** e **100% offline**, feito em HTML, CSS e JavaScript puros: não tem etapa de build, não tem framework e não tem dependências para rodar.
 
 - **Endereço previsto:** https://meusestudos.github.io/CaniveteBrasileiro/ (após ativar o GitHub Pages, veja [Publicação](#publicação-no-github-pages))
-- **Versão atual:** 1.0.2
+- **Versão atual:** 1.0.3
+- **Repositório:** https://github.com/MeusEstudos/CaniveteBrasileiro
 
 ## Sumário
 
@@ -19,7 +22,8 @@ O nome reflete a criatividade, a versatilidade e o famoso "jeitinho" brasileiro 
 6. [Publicação no GitHub Pages](#publicação-no-github-pages)
 7. [Manutenção manual (passo a passo)](#manutenção-manual-passo-a-passo)
 8. [Identidade visual](#identidade-visual)
-9. [Créditos e licença](#créditos-e-licença)
+9. [Créditos](#créditos)
+10. [Licença](#licença)
 
 ## Funcionalidades
 
@@ -58,8 +62,9 @@ Tudo o que você cadastra (ferramentas, edições, favoritas e registros do diá
 ## Estrutura de arquivos
 
 ```
-canivete-brasileiro/
-├── index.html               Página única: topo, navegação, rodapé, diálogo de confirmação e metatags
+CaniveteBrasileiro/
+├── index.html               Página única: topo, navegação, rodapé (autoria e badge da licença), diálogo e metatags
+├── LICENSE.md               Licença CC BY-NC-SA 4.0 (cabeçalho de autoria e texto legal oficial)
 ├── manifest.json            Manifesto do PWA (nome, cores, ícones, atalhos e capturas de tela)
 ├── sw.js                    Service Worker: cache dos arquivos para uso offline
 ├── css/
@@ -71,6 +76,7 @@ canivete-brasileiro/
 ├── fonts/                   Fraunces (títulos) e Nunito (textos), com as licenças OFL
 ├── icons/
 │   ├── logo.svg             Logotipo vetorial (fonte de todos os ícones)
+│   ├── badge-cc-by-nc-sa.svg  Badge da licença usado no rodapé (local, para funcionar offline)
 │   ├── icon-192.png         Ícone PWA 192×192
 │   ├── icon-512.png         Ícone PWA 512×512
 │   ├── icon-maskable-192.png  Ícone "maskable" 192×192 (Android recorta no formato do sistema)
@@ -123,7 +129,7 @@ Abrir o `index.html` direto do disco (`file://`) não funciona bem, e o Service 
 
 1. No GitHub, abra **Settings → Pages**.
 2. Em *Build and deployment*, escolha **Deploy from a branch**, branch **`main`** e pasta **`/ (root)`**, e salve.
-3. Em alguns minutos o app fica em `https://meusestudos.github.io/canivete-brasileiro/`.
+3. Em alguns minutos o app fica em `https://meusestudos.github.io/CaniveteBrasileiro/`.
 
 Se publicar em outro endereço, atualize as URLs absolutas de `og:url`, `og:image`, `og:image:secure_url`, `twitter:image` e `canonical` no `index.html`. As redes sociais exigem URL absoluta para mostrar a prévia.
 
@@ -139,7 +145,7 @@ Se publicar em outro endereço, atualize as URLs absolutas de `og:url`, `og:imag
 
 **Mudar cores, fontes ou espaçamentos:** edite as variáveis em `:root` no início de `css/styles.css`. As cores das categorias ficam nas classes `.cat-verde`, `.cat-ocre` etc.
 
-**Mudar textos da interface:** os textos estão nos modelos HTML dentro das funções de tela em `js/app.js` (`viewCatalog`, `viewDetail`, `viewForm`, `viewDiary`, `viewSettings`). O texto da mensagem compartilhada fica em `shareText`. O rodapé está no `index.html`.
+**Mudar textos da interface:** os textos estão nos modelos HTML dentro das funções de tela em `js/app.js` (`viewCatalog`, `viewDetail`, `viewForm`, `viewDiary`, `viewSettings`). O texto da mensagem compartilhada fica em `shareText`. O rodapé (autoria e badge da licença) está no `index.html`; o resumo da licença em Ajustes → Sobre fica em `viewSettings`.
 
 **Adicionar um arquivo novo** (CSS, JS, imagem) que precise funcionar offline: inclua o caminho em `SHELL` no `sw.js`.
 
@@ -178,9 +184,23 @@ Depois, comprima o `og-image.png` (por exemplo, no TinyPNG) para ficar abaixo de
 
 O logotipo é um canivete que cruza o losango e o círculo da bandeira, como a faixa branca, em tons terrosos.
 
-## Créditos e licença
+## Créditos
 
-- Fontes [Fraunces](https://github.com/undercasetype/Fraunces) e [Nunito](https://github.com/googlefonts/nunito), sob a SIL Open Font License (arquivos em `fonts/`).
-- **Licença:** todos os direitos reservados. O código, o design, os textos e as imagens não podem ser copiados, modificados ou distribuídos sem autorização por escrito da autora. Veja o arquivo [`LICENSE`](LICENSE). As fontes são a única exceção e seguem a licença OFL.
+- Fontes [Fraunces](https://github.com/undercasetype/Fraunces) e [Nunito](https://github.com/googlefonts/nunito), sob a SIL Open Font License (arquivos em `fonts/`). São a única parte do projeto com licença própria.
 
-Todos os direitos reservados © [Marina Micas Jardim](https://www.linkedin.com/in/marinamicas/) 2026
+## Licença
+
+Copyright © 2026 Marina Micas Jardim | marinamicas
+
+Este projeto está licenciado sob a Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0).
+
+- ✅ **Compartilhar e adaptar:** você pode copiar, redistribuir e criar modificações a partir deste código.
+- 📌 **Dar os devidos créditos:** atribua a autoria a Marina Micas Jardim | marinamicas, indique se houve alterações e inclua um link para https://github.com/MeusEstudos/CaniveteBrasileiro.
+- 🚫 **Uso não comercial:** não é permitido usar este material ou suas modificações para fins comerciais.
+- 🔄 **Compartilha igual:** modificações devem ser distribuídas sob esta mesma licença.
+
+Consulte o arquivo [LICENSE](./LICENSE.md) ou o [texto oficial da licença](https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode).
+
+---
+
+© 2026 Desenvolvido por [Marina Micas Jardim](https://www.linkedin.com/in/marinamicas/).

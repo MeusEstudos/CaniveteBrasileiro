@@ -17,7 +17,7 @@
 
   const DB = window.CaniveteDB;
   const SEED = window.CaniveteSeed;
-  const APP_VERSION = '1.0.2';
+  const APP_VERSION = '1.0.3';
   const APP_URL = new URL('./', location.href).href; // endereço do app, usado no convite ao compartilhar
 
   const $view = document.getElementById('view');
@@ -715,6 +715,7 @@
             <div><dt>Registros no diário</dt><dd>${state.uses.length}</dd></div>
           </dl>
           <p class="muted">Versão ${APP_VERSION} · armazenamento: ${state.storageKind === 'indexeddb' ? 'IndexedDB' : 'LocalStorage'} · funciona offline.</p>
+          <p class="muted">© 2026 Desenvolvido por Marina Micas Jardim · Licença <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="license noopener noreferrer">CC BY-NC-SA 4.0</a>: pode compartilhar e adaptar, com crédito, sem uso comercial e mantendo a mesma licença.</p>
           <p class="muted">Canivete Brasileiro: a criatividade e o jeitinho brasileiro de encontrar soluções práticas para os problemas do dia a dia.</p>
         </section>
       </div>`;
